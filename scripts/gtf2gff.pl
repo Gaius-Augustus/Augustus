@@ -58,6 +58,7 @@ my %txs = ();
 parseAndStoreGTF();
 convert();
 open (OUT, ">$outfile") or die ("Could not open $outfile for writing.");
+print OUT "##gff-version 3\n" if ($gff3);
 printConvertedGTF();
 close OUT;
 
@@ -79,7 +80,7 @@ sub parseAndStoreGTF{
 	    $txid = $1;
 	    $txs{$txid} = {"strand"=>$strand, "chr"=>$chr, "source"=>$source, "CDS"=>[], "UTR"=>[], "exon"=>[], "intron"=>[], "rest"=>[]} if (!exists($txs{$txid}));
 	    $txs{$txid}{"txline"} = \@f;
-	    if($f[8] =~ /Parent=([^;]+)/ || $f[8] =~ /gene_id."?([^";]+)"?/ || $f[8] =~ /(\w+\d+)\.t\d+/){
+	    if($f[8] =~ /Parent=([^;]+)/ || $f[8] =~ /gene_id."?([^";]+)"?/ || $txid =~ /^(.+)\.t\d+$/){
 		$geneOf{$txid} = $1;
 	    }
 	    next;
