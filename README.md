@@ -48,6 +48,13 @@ Create a Singularity Image File from the [Singularity Definition File](Singulari
     cd Augustus
     singularity build augustus.sif Singularity.def
 
+For a build as a regular user, use `--fakeroot` on a host configured for
+[fakeroot builds](https://docs.sylabs.io/guides/3.11/user-guide/fakeroot.html):
+
+    singularity build --fakeroot augustus.sif Singularity.def
+
+The maintainers tested SingularityCE 3.11.3.
+
 ## Building AUGUSTUS from source
 
 See [INSTALL.md](docs/INSTALL.md) for details.
