@@ -176,8 +176,7 @@ try:
                         if i == 0 and cds_line['strand'] == '+' and cds_line['frame'] != 0:
                             codingseq[tx].seq += Seq((3 - cds_line['frame'])
                                                      * 'N')
-                        codingseq[tx].seq += Seq(record.seq[cds_line['start'] -
-                                                        1:cds_line['end']])
+                        codingseq[tx].seq += record.seq[cds_line['start'] - 1:cds_line['end']]
                         if i == (nCDS - 1):
                             if cds_line['strand'] == '+':
                                 if (len(codingseq[tx].seq) % 3) != 0:
