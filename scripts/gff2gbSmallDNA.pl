@@ -197,7 +197,7 @@ while(<FASTA>) {
     $seqname = $1;
     $seq = $';#'
 	$seq =~ s/>//; 
-    $seq =~ s/\n//g;
+    $seq =~ tr/\n//d;
     
     $length = length $seq;
     $annotation = $annos{$seqname};
